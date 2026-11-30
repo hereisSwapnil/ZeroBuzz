@@ -34,15 +34,23 @@ os.makedirs(DEVICE_DIR, exist_ok=True)
 PROCESSED_FILE = os.path.join(DATA_DIR, "processed", "combined_notification_dataset.json")
 
 def run(cmd, cwd=None):
-    res = subprocess.run(cmd, shell=True, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if isinstance(cmd, list):
+        res = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    else:
+        res = subprocess.run(cmd, shell=True, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     if res.returncode != 0:
-        print(f"❌ Error executing: {cmd}")
-        print(res.stderr.strip())
+        cmd_str = " ".join(cmd) if isinstance(cmd, list) else cmd
+        print(f"❌ Error executing: {cmd_str}")
+        if res.stderr:
+            print(res.stderr.strip())
         return None
     return res.stdout.strip()
 
 def check_device():
-    out = run("adb devices")
+    out = run(["adb", "devices"])
+    if not out:
+        print("❌ No Android device found. Make sure USB Debugging is enabled.")
+        sys.exit(1)
     lines = [l for l in out.splitlines() if "\tdevice" in l]
     if not lines:
         print("❌ No Android device found. Make sure USB Debugging is enabled.")
@@ -58,9 +66,9 @@ def clear_mobile_feedback(device_id):
         "/sdcard/Download/zerobuzz_corrections.json"
     ]
     for p in remote_paths:
-        run(f"adb -s {device_id} shell rm -f {p}")
+        run(["adb", "-s", device_id, "shell", f"rm -f {p}"])
     # Also clear internal files via run-as
-    run(f"adb -s {device_id} shell 'run-as com.zerobuzz rm -f files/user_corrections.json 2>/dev/null || true'")
+    run(["adb", "-s", device_id, "shell", "run-as com.zerobuzz rm -f files/user_corrections.json 2>/dev/null || true"])
     print(f"🧹 Cleared mobile feedback files on {device_id} to prevent duplicate syncs.")
 
 def pull_corrections(device_id):
@@ -70,9 +78,9 @@ def pull_corrections(device_id):
 
     # Method 1: Check app external files directory
     remote_path = "/sdcard/Android/data/com.zerobuzz/files/user_corrections.json"
-    exists = run(f"adb -s {device_id} shell '[ -f {remote_path} ] && echo EXISTS || true'")
+    exists = run(["adb", "-s", device_id, "shell", f"[ -f {remote_path} ] && echo EXISTS || true"])
     if exists == "EXISTS":
-        run(f"adb -s {device_id} pull {remote_path} {tmp_local}")
+        run(["adb", "-s", device_id, "pull", remote_path, tmp_local])
         if os.path.exists(tmp_local):
             try:
                 with open(tmp_local) as f:
@@ -86,9 +94,9 @@ def pull_corrections(device_id):
     # Method 2: Check public downloads folder
     if not corrections_data:
         dl_path = "/sdcard/Download/zerobuzz_corrections.json"
-        exists_dl = run(f"adb -s {device_id} shell '[ -f {dl_path} ] && echo EXISTS || true'")
+        exists_dl = run(["adb", "-s", device_id, "shell", f"[ -f {dl_path} ] && echo EXISTS || true"])
         if exists_dl == "EXISTS":
-            run(f"adb -s {device_id} pull {dl_path} {tmp_local}")
+            run(["adb", "-s", device_id, "pull", dl_path, tmp_local])
             if os.path.exists(tmp_local):
                 try:
                     with open(tmp_local) as f:
@@ -101,7 +109,7 @@ def pull_corrections(device_id):
 
     # Method 3: Try run-as
     if not corrections_data:
-        raw = run(f"adb -s {device_id} exec-out run-as com.zerobuzz cat files/user_corrections.json")
+        raw = run(["adb", "-s", device_id, "exec-out", "run-as", "com.zerobuzz", "cat", "files/user_corrections.json"])
         if raw and raw.startswith("["):
             try:
                 corrections_data = json.loads(raw)
@@ -136,15 +144,18 @@ def pull_corrections(device_id):
 def merge_and_retrain(corrections):
     print("\n🧠 Retraining semantic classifier on updated dataset (ingesting all data/device files)...")
     train_script = os.path.join(PROJECT_DIR, "ml", "train.py")
-    train_out = run(f"python3 {train_script}", cwd=PROJECT_DIR)
-    if train_out:
+    res = subprocess.run([sys.executable, train_script], cwd=PROJECT_DIR)
+    if res.returncode == 0:
         print("✅ Model weights updated and SemanticClassifier.kt re-generated.")
+    else:
+        print("❌ Retraining failed.")
+        sys.exit(1)
 
 def build_and_update(device_id):
     print("\n🔨 Building updated ZeroBuzz APK...")
     android_dir = os.path.join(PROJECT_DIR, "android")
-    build_out = run("./gradlew assembleDebug", cwd=android_dir)
-    if build_out is None:
+    res = subprocess.run(["./gradlew", "assembleDebug"], cwd=android_dir)
+    if res.returncode != 0:
         print("❌ Build failed.")
         sys.exit(1)
 
@@ -154,8 +165,9 @@ def build_and_update(device_id):
         sys.exit(1)
 
     print("🚀 Hot-updating ZeroBuzz on your phone (-r preserves your settings)...")
-    install_out = run(f"adb -s {device_id} install --user 0 -r {apk_path}")
-    print(f"📲 {install_out}")
+    install_out = run(["adb", "-s", device_id, "install", "--user", "0", "-r", apk_path])
+    if install_out:
+        print(f"📲 {install_out}")
     print("\n✨ Sync & Retraining Complete! Your phone is running the updated model.")
 
 if __name__ == "__main__":
