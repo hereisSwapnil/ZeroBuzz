@@ -190,7 +190,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Want buzz in your life"
+                                android:text="Zero buzz in your life"
                                 android:textColor="#09090B"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
@@ -241,9 +241,10 @@
                             android:textStyle="bold" />
 
                         <TextView
+                            android:id="@+id/tvAppVersion"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Version 1.0.0"
+                            android:text="Version 1.0.3"
                             android:textColor="#71717A"
                             android:textSize="12sp"
                             android:layout_marginTop="2dp"

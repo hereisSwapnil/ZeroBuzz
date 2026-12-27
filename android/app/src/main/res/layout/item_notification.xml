@@ -3,9 +3,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
+    android:layout_marginStart="14dp"
+    android:layout_marginBottom="8dp"
     app:cardBackgroundColor="#FFFFFF"
-    app:cardCornerRadius="16dp"
+    app:cardCornerRadius="14dp"
     app:cardElevation="0dp"
     app:strokeColor="#E4E4E7"
     app:strokeWidth="1dp">
@@ -14,53 +15,33 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp">
 
-        <!-- Header: App Icon, App Name, Time, Badge, and Single Action Icon -->
+        <!-- Top Meta Row: Time + Status + Single Action Icon -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginBottom="8dp">
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
 
-            <ImageView
-                android:id="@+id/ivAppIcon"
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_marginEnd="10dp"
-                android:contentDescription="App Icon" />
-
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvTime"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvAppName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="#09090B"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="#A1A1AA"
-                    android:textSize="11sp" />
-            </LinearLayout>
+                android:textColor="#A1A1AA"
+                android:textSize="11sp" />
 
             <!-- Single Action Icon Button to Silent / Unsilent -->
             <ImageButton
                 android:id="@+id/btnToggleSilence"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:scaleType="centerInside"
                 android:contentDescription="Toggle Silence"
+                android:scaleType="centerInside"
                 android:src="@drawable/ic_bell_off"
                 app:tint="#09090B" />
         </LinearLayout>
@@ -70,19 +51,19 @@
             android:id="@+id/tvTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="3dp"
             android:textColor="#09090B"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="4dp" />
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <!-- Notification Body -->
         <TextView
             android:id="@+id/tvBody"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:lineSpacingExtra="2dp"
             android:textColor="#3F3F46"
-            android:textSize="13sp"
-            android:lineSpacingExtra="2dp" />
+            android:textSize="13sp" />
 
     </LinearLayout>
 

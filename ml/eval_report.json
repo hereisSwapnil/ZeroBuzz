@@ -1,203 +1,288 @@
 {
-  "metrics": {
-    "total_test_samples": 23,
-    "accuracy_percent": 95.65,
-    "precision_percent": 100.0,
-    "recall_percent": 90.91,
-    "f1_score": 95.24,
-    "avg_latency_microseconds": 39.3,
-    "avg_latency_milliseconds": 0.0393
+  "unseen_challenge_full_pipeline": {
+    "metrics": {
+      "total_test_samples": 24,
+      "accuracy_percent": 91.67,
+      "precision_percent": 91.67,
+      "recall_percent": 91.67,
+      "f1_score": 91.67,
+      "avg_latency_microseconds": 23.5,
+      "avg_latency_milliseconds": 0.0235
+    },
+    "confusion_matrix": {
+      "true_positive": 11,
+      "true_negative": 11,
+      "false_positive": 1,
+      "false_negative": 1
+    },
+    "sample_evaluations": [
+      {
+        "title": "Boarding Gate Changed to B14",
+        "prob": 0.1006,
+        "whitelisted": false,
+        "predicted_spam": false,
+        "expected_spam": false,
+        "correct": true,
+        "latency_us": 38.96
+      },
+      {
+        "title": "2 missed calls from Mom",
+        "prob": 0.0599,
+        "whitelisted": false,
+        "predicted_spam": false,
+        "expected_spam": false,
+        "correct": true,
+        "latency_us": 22.87
+      },
+      {
+        "title": "Google Calendar: Design Review",
+        "prob": 0.0,
+        "whitelisted": false,
+        "predicted_spam": false,
+        "expected_spam": false,
+        "correct": true,
+        "latency_us": 20.08
+      },
+      {
+        "title": "Electricity Bill Due Tomorrow",
+        "prob": 0.4839,
+        "whitelisted": false,
+        "predicted_spam": false,
+        "expected_spam": false,
+        "correct": true,
+        "latency_us": 24.67
+      },
+      {
+        "title": "Order Cancelled: Wireless Mouse",
+        "prob": 0.0,
+        "whitelisted": false,
+        "predicted_spam": false,
+        "expected_spam": false,
+        "correct": true,
+        "latency_us": 32.12
+      },
+      {
+        "title": "Aarav sent 3 photos",
+        "prob": 0.0868,
+        "whitelisted": false,
+        "predicted_spam": false,
+        "expected_spam": false,
+        "correct": true,
+        "latency_us": 18.21
+      },
+      {
+        "title": "Software Update Ready",
+        "prob": 0.1786,
+        "whitelisted": false,
+        "predicted_spam": false,
+        "expected_spam": false,
+        "correct": true,
+        "latency_us": 23.17
+      },
+      {
+        "title": "Appointment Confirmed",
+        "prob": 0.0,
+        "whitelisted": false,
+        "predicted_spam": false,
+        "expected_spam": false,
+        "correct": true,
+        "latency_us": 28.42
+      },
+      {
+        "title": "UPI Mandate Executed",
+        "prob": 0.9946,
+        "whitelisted": false,
+        "predicted_spam": true,
+        "expected_spam": false,
+        "correct": false,
+        "latency_us": 18.5
+      },
+      {
+        "title": "Train 12007 Shatabdi Express",
+        "prob": 0.2576,
+        "whitelisted": false,
+        "predicted_spam": false,
+        "expected_spam": false,
+        "correct": true,
+        "latency_us": 19.25
+      },
+      {
+        "title": "Package at Security Gate",
+        "prob": 0.0348,
+        "whitelisted": false,
+        "predicted_spam": false,
+        "expected_spam": false,
+        "correct": true,
+        "latency_us": 21.71
+      },
+      {
+        "title": "Login Verification Code",
+        "prob": 0.0,
+        "whitelisted": true,
+        "predicted_spam": false,
+        "expected_spam": false,
+        "correct": true,
+        "latency_us": 1.17
+      },
+      {
+        "title": "Looking forward to that dinner of yours",
+        "prob": 0.9927,
+        "whitelisted": false,
+        "predicted_spam": true,
+        "expected_spam": true,
+        "correct": true,
+        "latency_us": 21.83
+      },
+      {
+        "title": "One app, your whole checkup",
+        "prob": 0.9912,
+        "whitelisted": false,
+        "predicted_spam": true,
+        "expected_spam": true,
+        "correct": true,
+        "latency_us": 25.08
+      },
+      {
+        "title": "Weekend plans sorted!",
+        "prob": 0.0003,
+        "whitelisted": false,
+        "predicted_spam": false,
+        "expected_spam": true,
+        "correct": false,
+        "latency_us": 24.08
+      },
+      {
+        "title": "Your cart misses you",
+        "prob": 0.9087,
+        "whitelisted": false,
+        "predicted_spam": true,
+        "expected_spam": true,
+        "correct": true,
+        "latency_us": 23.96
+      },
+      {
+        "title": "Unlock Pro Features Today",
+        "prob": 1.0,
+        "whitelisted": false,
+        "predicted_spam": true,
+        "expected_spam": true,
+        "correct": true,
+        "latency_us": 24.83
+      },
+      {
+        "title": "Credit limit upgrade available",
+        "prob": 1.0,
+        "whitelisted": false,
+        "predicted_spam": true,
+        "expected_spam": true,
+        "correct": true,
+        "latency_us": 26.79
+      },
+      {
+        "title": "Rainy evening treats",
+        "prob": 0.9991,
+        "whitelisted": false,
+        "predicted_spam": true,
+        "expected_spam": true,
+        "correct": true,
+        "latency_us": 25.42
+      },
+      {
+        "title": "You have unclaimed reward coins!",
+        "prob": 1.0,
+        "whitelisted": false,
+        "predicted_spam": true,
+        "expected_spam": true,
+        "correct": true,
+        "latency_us": 25.79
+      },
+      {
+        "title": "Catch up on what you missed",
+        "prob": 0.9945,
+        "whitelisted": false,
+        "predicted_spam": true,
+        "expected_spam": true,
+        "correct": true,
+        "latency_us": 22.5
+      },
+      {
+        "title": "Festive Wardrobe Refresh",
+        "prob": 1.0,
+        "whitelisted": false,
+        "predicted_spam": true,
+        "expected_spam": true,
+        "correct": true,
+        "latency_us": 22.87
+      },
+      {
+        "title": "Instant Cash in 2 Minutes",
+        "prob": 0.9999,
+        "whitelisted": false,
+        "predicted_spam": true,
+        "expected_spam": true,
+        "correct": true,
+        "latency_us": 25.17
+      },
+      {
+        "title": "Don't miss tonight's live stream deals",
+        "prob": 0.9792,
+        "whitelisted": false,
+        "predicted_spam": true,
+        "expected_spam": true,
+        "correct": true,
+        "latency_us": 26.75
+      }
+    ]
   },
-  "confusion_matrix": {
-    "true_positive": 10,
-    "true_negative": 12,
-    "false_positive": 0,
-    "false_negative": 1
-  },
-  "sample_evaluations": [
-    {
-      "title": "Your Meesho order #8491823 has been dispatched",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": false,
-      "correct": true,
-      "latency_us": 8.79
+  "unseen_challenge_ml_only": {
+    "metrics": {
+      "total_test_samples": 24,
+      "accuracy_percent": 91.67,
+      "precision_percent": 91.67,
+      "recall_percent": 91.67,
+      "f1_score": 91.67,
+      "avg_latency_microseconds": 16.5,
+      "avg_latency_milliseconds": 0.0165
     },
-    {
-      "title": "Order #48291 Out for delivery today",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": false,
-      "correct": true,
-      "latency_us": 5.08
-    },
-    {
-      "title": "Delivered: Printed Cotton Kurta",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": false,
-      "correct": true,
-      "latency_us": 3.17
-    },
-    {
-      "title": "Play Fest ends soon",
-      "prob": 1.0,
-      "predicted_spam": true,
-      "expected_spam": true,
-      "correct": true,
-      "latency_us": 60.37
-    },
-    {
-      "title": "Mega Blockbuster Sale is LIVE!",
-      "prob": 1.0,
-      "predicted_spam": true,
-      "expected_spam": true,
-      "correct": true,
-      "latency_us": 60.42
-    },
-    {
-      "title": "Price dropped on items in your cart!",
-      "prob": 1.0,
-      "predicted_spam": true,
-      "expected_spam": true,
-      "correct": true,
-      "latency_us": 63.04
-    },
-    {
-      "title": "Delivery partner Sunil is at your door",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": false,
-      "correct": true,
-      "latency_us": 59.63
-    },
-    {
-      "title": "Blinkit order delivered in 8 mins",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": false,
-      "correct": true,
-      "latency_us": 4.08
-    },
-    {
-      "title": "Huge 60% discount on Pizza!",
-      "prob": 1.0,
-      "predicted_spam": true,
-      "expected_spam": true,
-      "correct": true,
-      "latency_us": 52.0
-    },
-    {
-      "title": "Craving hot snacks this afternoon?",
-      "prob": 1.0,
-      "predicted_spam": true,
-      "expected_spam": true,
-      "correct": true,
-      "latency_us": 53.04
-    },
-    {
-      "title": "SIP Successfully Executed",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": false,
-      "correct": true,
-      "latency_us": 58.67
-    },
-    {
-      "title": "Order Placed with AMC",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": false,
-      "correct": true,
-      "latency_us": 3.67
-    },
-    {
-      "title": "Funds and stocks can overlap",
-      "prob": 1.0,
-      "predicted_spam": true,
-      "expected_spam": true,
-      "correct": true,
-      "latency_us": 59.79
-    },
-    {
-      "title": "Need funds on Sunday? Low interest loan ready \u2705",
-      "prob": 1.0,
-      "predicted_spam": true,
-      "expected_spam": true,
-      "correct": true,
-      "latency_us": 94.62
-    },
-    {
-      "title": "Your OTP for HDFC Bank is 948201",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": false,
-      "correct": true,
-      "latency_us": 0.92
-    },
-    {
-      "title": "Card Debited: Rs 320 at Subway",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": false,
-      "correct": true,
-      "latency_us": 8.0
-    },
-    {
-      "title": "Missed Notifications",
-      "prob": 1.0,
-      "predicted_spam": true,
-      "expected_spam": true,
-      "correct": true,
-      "latency_us": 49.25
-    },
-    {
-      "title": "Ananya Sharma sent you a message",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": false,
-      "correct": true,
-      "latency_us": 62.92
-    },
-    {
-      "title": "People are viewing your profile",
-      "prob": 1.0,
-      "predicted_spam": true,
-      "expected_spam": true,
-      "correct": true,
-      "latency_us": 55.92
-    },
-    {
-      "title": "Medication Reminder",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": false,
-      "correct": true,
-      "latency_us": 10.96
-    },
-    {
-      "title": "High Heart Rate Alert",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": false,
-      "correct": true,
-      "latency_us": 13.96
-    },
-    {
-      "title": "One app, your whole checkup",
-      "prob": 0.0,
-      "predicted_spam": false,
-      "expected_spam": true,
-      "correct": false,
-      "latency_us": 52.83
-    },
-    {
-      "title": "Don't Lose Health Records Again",
-      "prob": 1.0,
-      "predicted_spam": true,
-      "expected_spam": true,
-      "correct": true,
-      "latency_us": 62.46
+    "confusion_matrix": {
+      "true_positive": 11,
+      "true_negative": 11,
+      "false_positive": 1,
+      "false_negative": 1
     }
-  ]
+  },
+  "held_out_validation_full_pipeline": {
+    "metrics": {
+      "total_test_samples": 2315,
+      "accuracy_percent": 91.02,
+      "precision_percent": 89.09,
+      "recall_percent": 85.93,
+      "f1_score": 87.48,
+      "avg_latency_microseconds": 34.4,
+      "avg_latency_milliseconds": 0.0344
+    },
+    "confusion_matrix": {
+      "true_positive": 727,
+      "true_negative": 1380,
+      "false_positive": 89,
+      "false_negative": 119
+    }
+  },
+  "held_out_validation_ml_only": {
+    "metrics": {
+      "total_test_samples": 2315,
+      "accuracy_percent": 91.27,
+      "precision_percent": 88.8,
+      "recall_percent": 87.12,
+      "f1_score": 87.95,
+      "avg_latency_microseconds": 25.4,
+      "avg_latency_milliseconds": 0.0254
+    },
+    "confusion_matrix": {
+      "true_positive": 737,
+      "true_negative": 1376,
+      "false_positive": 93,
+      "false_negative": 109
+    }
+  }
 }

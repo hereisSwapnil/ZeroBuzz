@@ -1,0 +1,9 @@
+{
+  "whitelist_patterns": [
+    "(?i)\\b(otp|verification code|security code)\\b",
+    "(?i)\\b(dispatched|shipped|out for delivery|was delivered|has been delivered|order delivered|package delivered|parcel delivered|order\\s*id|order\\s*placed|placed with|tracking)\\b",
+    "(?i)\\b(credited|debited|transferred|withdrawn|payment successful)\\b",
+    "(?i)\\b(driver|captain|ride started|ride completed)\\b",
+    "(?i)\\b(medication|heart rate|sleep alert|emergency)\\b"
+  ]
+}

@@ -7,12 +7,15 @@ import android.util.Log
 import com.zerobuzz.data.NotificationRecord
 import com.zerobuzz.data.ZeroBuzzStorage
 import com.zerobuzz.ml.SemanticClassifier
+import java.util.concurrent.ConcurrentHashMap
 
 class ZeroBuzzListenerService : NotificationListenerService() {
 
     companion object {
         private const val TAG = "ZeroBuzz"
     }
+
+    private val appNameCache = ConcurrentHashMap<String, String>()
 
     override fun onCreate() {
         super.onCreate()
@@ -24,8 +27,13 @@ class ZeroBuzzListenerService : NotificationListenerService() {
         if (sbn == null) return
 
         val pkg = sbn.packageName ?: return
-        if (pkg == packageName) return // Do not intercept self
-        if (!ZeroBuzzStorage.isEngineEnabled()) return // Engine disabled by user
+        if (pkg == packageName) return
+        if (!ZeroBuzzStorage.isEngineEnabled()) return
+
+        // 1. Check User Whitelist first before any extras parsing or PackageManager IPC
+        if (ZeroBuzzStorage.isWhitelisted(pkg)) {
+            return
+        }
 
         val notification = sbn.notification ?: return
         val extras = notification.extras ?: return
@@ -39,40 +47,42 @@ class ZeroBuzzListenerService : NotificationListenerService() {
         // Skip empty notifications (progress bars, background state tokens)
         if (title.isBlank() && text.isBlank()) return
 
-        // Resolve readable app name
-        val appName = try {
-            val pm = packageManager
-            val info = pm.getApplicationInfo(pkg, 0)
-            pm.getApplicationLabel(info).toString()
-        } catch (_: Exception) {
-            pkg
+        // 2. Classify immediately using the trained model and cancel BEFORE any IPC or storage work
+        val result = SemanticClassifier.classify(title, text)
+        val shouldSilence = result.isPromoSpam
+
+        if (shouldSilence) {
+            cancelNotification(sbn.key)
         }
 
-        // 1. Check User Whitelist (Zero-latency bypass without recording to activity feed)
-        if (ZeroBuzzStorage.isWhitelisted(pkg)) {
-            Log.d(TAG, "Package $pkg is in Whitelist. Passing through immediately without activity logging.")
-            return
+        val appName = resolveAppName(pkg)
+        if (shouldSilence) {
+            Log.i(TAG, "🚫 SILENCED Promotional Broadcast: [$appName] '$title' (p=${result.probability})")
+        } else {
+            Log.d(TAG, "✅ DELIVERED Legitimate Update: [$appName] '$title'")
         }
 
-        // 2. High-Speed Subword Semantic Evaluation (< 0.1ms)
-        val result = SemanticClassifier.classify(title, text, channel)
-
+        // 3. Record into Activity history after actioning the notification
         val record = NotificationRecord(
             packageName = pkg,
             appName = appName,
             title = title,
             text = text,
             channelId = channel,
-            isBlocked = result.isPromoSpam
+            isBlocked = shouldSilence
         )
         ZeroBuzzStorage.recordNotification(record)
+    }
 
-        // 3. Action
-        if (result.isPromoSpam) {
-            Log.i(TAG, "🚫 SILENCED Promotional Broadcast: [$appName] '$title' (p=${result.probability})")
-            cancelNotification(sbn.key)
-        } else {
-            Log.d(TAG, "✅ DELIVERED Legitimate Update: [$appName] '$title'")
+    private fun resolveAppName(pkg: String): String {
+        return appNameCache.getOrPut(pkg) {
+            try {
+                val pm = packageManager
+                val info = pm.getApplicationInfo(pkg, 0)
+                pm.getApplicationLabel(info).toString()
+            } catch (_: Exception) {
+                pkg
+            }
         }
     }
 }

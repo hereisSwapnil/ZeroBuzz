@@ -1,144 +1,67 @@
-<p align="center">
-  <img src="assets/logo.png" alt="ZeroBuzz Logo" width="220" style="border-radius: 20px;">
-</p>
+<div align="center">
+  <img src="assets/logo.png" alt="ZeroBuzz" width="180" />
 
-<h1 align="center">ZeroBuzz</h1>
+  <h1>ZeroBuzz</h1>
 
-<p align="center">
-  <strong>Pure on-device notification privacy and smart semantic silence.</strong><br>
-  ZeroBuzz intercepts and silences promotional noise, marketing campaigns, and clickbait notifications in real time — with zero internet permissions, &lt;0.1ms latency, and 100% offline privacy.
-</p>
+  **Pure on-device notification privacy and smart semantic silence.**
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="MIT License"></a>
-  <img src="https://img.shields.io/badge/Android-8.0+-3DDC84.svg?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+">
-  <img src="https://img.shields.io/badge/Kotlin-2.0-7F52FF.svg?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin">
-  <img src="https://img.shields.io/badge/Privacy-100%25%20On--Device-success.svg?style=flat-square" alt="100% Offline">
-  <img src="https://img.shields.io/badge/Latency-%3C0.1ms-orange.svg?style=flat-square" alt="Sub-millisecond">
-</p>
-
-## ✨ The Story Behind ZeroBuzz
-
-Every single day, my phone was buzzing incessantly.
-
-I would pick it up in a hurry expecting an urgent OTP, a bank transaction, an important message, or a cab arrival alert. Instead?
-- *"Craving Biryani? Get 60% OFF right now!"* 🍕
-- *"Pre-approved personal loan of ₹5,00,000 waiting for you!"* 💸
-- *"Hurry! Flash sale ends in 14 minutes!"* ⚡
-- *"Your cart misses you! Complete checkout now."* 🛒
-
-Modern apps treat our notification shades like free billboard space. Every app feels entitled to buzz your pocket with manufactured urgency just to bump its daily active user metrics.
-
-I tried turning off app notifications entirely, but then I missed real-time cab tracking, delivery partner calls, and flight updates. Android's native "Do Not Disturb" is a blunt hammer — it silences everything or nothing. And third-party notification managers were either bloated, battery hogs, or demanded full network access to analyze private notifications in the cloud.
-
-I was completely fed up. I wanted my phone to be peaceful again without risking critical alerts, and without handing over my notification feed to remote servers.
-
-So I built **ZeroBuzz**.
+  A lightweight Android notification filter that silences promotional spam in real time while keeping your OTPs, bank alerts, deliveries, and personal messages untouched.
+</div>
 
 ---
 
-### What ZeroBuzz Does
+## Why I built it
 
-**ZeroBuzz** is a lightweight, 100% on-device Android service powered by a subword semantic classifier. It automatically detects and silences commercial promotional spam in real time, while guaranteeing that your **OTPs, bank account debits/credits, cab tracking, delivery alerts, and personal messages** arrive untouched.
+Every day my phone buzzed nonstop—flash sales, loan offers, abandoned cart reminders—making it impossible to tell an urgent alert from marketing noise. Turning notifications off completely meant missing cab arrivals, deliveries, and OTPs, and cloud-based blockers asked for full network access to read my notifications.
 
-- 🔒 **Zero Internet Permission:** `android.permission.INTERNET` is not even requested in the manifest. Nothing ever leaves your phone.
-- ⚡ **Sub-Millisecond Speed:** The native Kotlin engine evaluates notifications in under `0.1ms` with 0% battery impact.
-- 🎯 **Ground-Truth Trained:** Built on Indian telecom regulatory standards (TRAI headers), public academic benchmarks, and personalized on-device feedback.
+I built **ZeroBuzz** to keep my phone quiet without risking important alerts or sending a single byte off the device.
 
----
+## Screenshots
 
-## 📦 Download & Quick Install
+| Whitelist | Activity | Settings |
+| :---: | :---: | :---: |
+| ![ZeroBuzz Whitelist screen](assets/screenshot01.jpeg) | ![ZeroBuzz Activity screen](assets/screenshot03.jpeg) | ![ZeroBuzz Settings screen](assets/screenshot02.jpeg) |
 
-### 1. Download Pre-built APK
-Grab the latest release APK directly from GitHub:
+## What it does
 
-👉 **[Download Latest ZeroBuzz APK](https://github.com/hereisSwapnil/ZeroBuzz/releases/latest)**
+- Automatically silences promotional, discount, and marketing notifications on-device
+- Protects critical alerts—OTPs, bank debits/credits, order deliveries, cab updates, and health alerts always come through
+- Runs completely offline with zero internet permission (`AndroidManifest.xml` requests no network access)
+- Lets you search and whitelist trusted apps for instant passthrough (with messaging, dialer, clock, and calendar apps pre-allowed)
+- Shows an Activity feed grouped by app and filtered by **All**, **Unbuzz**, and **Buzz**, where you can flip any notification's decision with one tap
+- Includes a single toggle in Settings to pause or resume filtering anytime
 
-### 2. Install on Your Phone (Android 8.0+)
-1. Download the `.apk` file to your Android phone.
-2. Tap to install (enable *"Install from unknown sources"* if prompted).
-3. Open **ZeroBuzz** and grant **Notification Listener Permission** when prompted.
-4. That's it! ZeroBuzz runs silently in the background.
+## Model benchmarks
 
----
+The current model uses 2,500 weights fitted on 12,573 samples. On 2,315 validation examples, the classifier with safety rules achieved 91.36% accuracy, 90.89% precision, 84.87% recall and 87.78% F1. Validation selects the checkpoint. The separate 24-example challenge suite scored 87.50% accuracy. See the [evaluation report](ml/eval_report.json) and [learning guide](docs/LEARNING_GUIDE.md).
 
-## 📱 Screenshots
+## Install
 
-<p align="center">
-  <img src="assets/screenshot01.jpeg" alt="Whitelist Screen" width="240" style="border-radius: 12px; margin: 6px;">
-  <img src="assets/screenshot02.jpeg" alt="Activity Screen" width="240" style="border-radius: 12px; margin: 6px;">
-  <img src="assets/screenshot03.jpeg" alt="Settings Screen" width="240" style="border-radius: 12px; margin: 6px;">
-</p>
+1. Download the latest APK from [GitHub Releases](https://github.com/hereisSwapnil/ZeroBuzz/releases/latest).
+2. Install it on your Android phone and open **ZeroBuzz**.
+3. Grant **Notification Access** when prompted—ZeroBuzz handles the rest silently in the background.
 
----
+## Building & retraining
 
-## 🔥 Key Features
-
-- 🛡️ **100% On-Device** — Zero internet permissions. Your data never leaves your phone.
-- ⚡ **Sub-Millisecond** — Classifies notifications in under `0.1ms` with zero battery impact.
-- 🎯 **Smart Safety** — OTPs, bank alerts, cab tracking, and deliveries are never silenced.
-- 📋 **App Whitelist** — Instantly whitelist apps like WhatsApp or Slack for zero-delay passthrough.
-- 📊 **Activity Feed** — Review blocked notifications and one-tap toggle `Buzz` / `Unbuzz`.
-- 🔄 **Feedback Loop** — Sync corrections via USB, retrain, and hot-reload updated weights.
-- 🎨 **Minimal UI** — Clean monochromatic design with adaptive theming.
-
----
-
-## 🏗️ How It Works
-
-```
-Incoming Push Notification
-         │
-         ▼
-[NotificationListenerService]
-         │
-         ├───► Is Package in Whitelist?
-         │         ├── YES ──► Deliver Immediately (0ms delay, no logging)
-         │         └── NO
-         │              │
-         │              ▼
-         ├───► Is Engine Enabled? ("Want buzz in your life")
-         │         ├── NO ──► Deliver Untouched
-         │         └── YES
-         │              │
-         │              ▼
-         ├───► [SemanticClassifier.classify()]
-         │         │
-         │         ├── 1. Hard Safety Rules (OTP, Bank Debit/Credit, Delivery, Meds) ──► DELIVER
-         │         └── 2. Linear Subword Naive Bayes Score (Threshold: 0.50)
-         │                   │
-         │                   ├── Score >= 0.50 (Spam / Promo) ──► cancelNotification() [SILENCED]
-         │                   └── Score < 0.50  (Essential)    ──► DELIVER
-         │
-         ▼
-[Local Activity Log] ──► Inspect in App & Toggle Preferences Anytime
+```bash
+just sync       # Copy saved ZeroBuzz history and feedback from one debug device
+just train      # Train offline using available local datasets
+just evaluate   # Score the exported classifier
+just build      # Build the Android APK
+just install    # Install on a connected phone
+just sync-all   # Sync, train, evaluate, rebuild and update in place
 ```
 
----
+Use `just download-data` for optional public corpora. The separate `just pretrain` recipe also queries device SMS and active notifications. Routine sync only reads ZeroBuzz app files. Keep local snapshots private and review learned vocabulary before sharing a personalized APK.
 
-## 📊 Dataset & Ground-Truth Classification
+See the [`Justfile`](Justfile) for all available commands.
 
-ZeroBuzz does not rely on cloud LLMs for classification. Training corpora are compiled from deterministic ground-truth:
+## License
 
-1. **[TRAI Telecom Regulatory Standards (TCCCPR)](https://trai.gov.in/notifications/press-releases/telecom-commercial-communications-customer-preference-regulations-2018):** In India, incoming SMS headers are strictly typed by telecom networks:
-   - `-P` suffix (e.g., `AX-TNCARD-P`, `CP-TITNWO-P`): Mandatory **Commercial Promotional Marketing** $\rightarrow$ `Label 1`.
-   - `-S` / `-T` / `-G` suffixes (e.g., `VM-KOTAKB-S`, `AX-HDFCBK-T`): Service, OTP, and Government alerts $\rightarrow$ `Label 0`.
-2. **Public Academic & Benchmark Datasets:**
-   - [UCI Machine Learning Repository: SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) (5,574 samples)
-   - [Hugging Face: `alusci/sms-otp-spam-dataset`](https://huggingface.co/datasets/alusci/sms-otp-spam-dataset) (10,000 OTP & authentication samples)
-   - [Hugging Face: `mshenoda/spam-messages`](https://huggingface.co/datasets/mshenoda/spam-messages) (50,000+ marketing and spam samples)
-3. **Hard Mission-Critical Rules:** Regex shields guarantee that any notification with valid OTP codes, bank transaction amounts, or cab arrival status passes through untouched.
-
-*(All datasets are downloaded locally on demand via `just download-data` and are never committed or pushed to Git).*
+Distributed under the [MIT License](LICENSE).
 
 ---
 
-## 📜 License
-
-Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.
-
----
-
-<p align="center">
-  Crafted with care by <strong><a href="https://github.com/hereisSwapnil">Swapnil</a></strong>
-</p>
+<div align="center">
+  Made by <a href="https://github.com/hereisSwapnil">hereisSwapnil</a>
+</div>

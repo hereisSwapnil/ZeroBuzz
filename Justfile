@@ -22,7 +22,10 @@ extract-device:
 
 # Train the semantic subword model and export compiled Kotlin classifier weights
 train:
-    python3 ml/train.py
+    python3 -m ml.train
+
+evaluate:
+    python3 -m ml.evaluate
 
 # Compile the ZeroBuzz Android application (Debug APK)
 build:
@@ -37,16 +40,16 @@ clean:
     cd android && ./gradlew clean
     rm -rf android/app/build android/.gradle
 
-# Pull preference feedback from phone, save to data/device, and clear phone cache
+# Snapshot app history and corrections locally without clearing phone data
 sync:
     python3 scripts/sync_and_retrain.py
 
-# Optional all-in-one: sync feedback, retrain, compile, and hot-install on phone
+# Optional all-in-one: sync history and feedback, retrain, evaluate, compile, and hot-install on phone
 sync-all:
     python3 scripts/sync_and_retrain.py --all
 
-# Stage a versioned APK in releases/ folder (e.g. `just stage-release v1.0.2`)
-stage-release VERSION="v1.0.2":
+# Stage a versioned APK in releases/ folder (e.g. `just stage-release v1.0.3`)
+stage-release VERSION="v1.0.3":
     @echo "📦 Building ZeroBuzz APK for {{VERSION}}..."
     cd android && ./gradlew assembleDebug
     @mkdir -p releases
@@ -55,7 +58,7 @@ stage-release VERSION="v1.0.2":
     @echo "💡 When ready to publish to GitHub, run: just publish-release {{VERSION}}"
 
 # Publish release and APK to GitHub as an attached download (DO NOT run until ready to release)
-publish-release VERSION="v1.0.2":
+publish-release VERSION="v1.0.3":
     @if [ ! -f "releases/ZeroBuzz-{{VERSION}}.apk" ]; then \
         echo "❌ Release binary not found. Running stage-release first..."; \
         just stage-release {{VERSION}}; \

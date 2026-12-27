@@ -8,7 +8,6 @@ Downloads the public online notification and mobile message datasets:
 
 import os
 import urllib.request
-import csv
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(BASE_DIR, "online_corpora")

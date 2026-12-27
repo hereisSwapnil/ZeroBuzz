@@ -142,6 +142,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupSettingsTab() {
+        val versionName = try {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (_: Exception) {
+            "1.0"
+        }
+        binding.tvAppVersion.text = "Version $versionName"
+
         binding.switchEngine.isChecked = ZeroBuzzStorage.isEngineEnabled()
         updateEngineStatusText(binding.switchEngine.isChecked)
 
@@ -162,7 +169,7 @@ class MainActivity : AppCompatActivity() {
         binding.tvEngineStatus.text = if (isEnabled) {
             "Silencing promotional buzz on-device"
         } else {
-            "All notifications buzz through"
+            "Paused — all notifications buzz through"
         }
     }
 
